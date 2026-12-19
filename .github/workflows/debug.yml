@@ -1,16 +1,21 @@
-name: Hello RISC-V
+name: debug
 
 on:
   workflow_dispatch:
+    inputs:
+      runs-on:
+        type: choice
+        options: [ubuntu-24.04, ubuntu-24.04-arm, ubuntu-24.04-riscv]
+        default: ubuntu-24.04-riscv
   workflow_call:
+    inputs:
+      runs-on:
+        type: string
+        required: true
 
 jobs:
   debug:
-    runs-on: ${{ matrix.runs-on }}
-    strategy:
-      fail-fast: false
-      matrix:
-        runs-on: [ubuntu-24.04-riscv, ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ inputs.runs-on }}
     env:
       GITHUB_CONTEXT: ${{ toJson(github) }}
       # RUNNER_CONTEXT: ${{ toJson(runner) }}
@@ -89,13 +94,7 @@ jobs:
           | xargs dpkg -S || true
 
   debug-container:
-    runs-on: ${{ matrix.runs-on }}
-    strategy:
-      fail-fast: false
-      matrix:
-        runs-on:
-          - ubuntu-24.04-riscv
-          - ubuntu-24.04
+    runs-on: ${{ inputs.runs-on }}
     container: ubuntu:24.04
     env:
       GITHUB_CONTEXT: ${{ toJson(github) }}
@@ -108,7 +107,7 @@ jobs:
         uses: actions/setup-python@main
         with:
           python-version: 3.12
-          mirror: ${{ matrix.runs-on == 'ubuntu-24.04-riscv' && 'https://raw.githubusercontent.com/riseproject-dev/python-versions/main' || '' }}
+          mirror: ${{ inputs.runs-on == 'ubuntu-24.04-riscv' && 'https://raw.githubusercontent.com/riseproject-dev/python-versions/main' || '' }}
       - run: |
           apt-get update
           apt-get install -y --no-install-recommends bind9-dnsutils

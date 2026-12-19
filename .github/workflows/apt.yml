@@ -1,15 +1,20 @@
-name: Hello RISC-V
+name: apt
 
 on:
   workflow_dispatch:
+    inputs:
+      runs-on:
+        type: choice
+        options: [ubuntu-24.04, ubuntu-24.04-arm, ubuntu-24.04-riscv]
+        default: ubuntu-24.04-riscv
   workflow_call:
+    inputs:
+      runs-on:
+        type: string
+        required: true
 
 jobs:
   apt:
-    runs-on: ${{ matrix.runs-on }}
-    strategy:
-      fail-fast: false
-      matrix:
-        runs-on: [ubuntu-24.04, ubuntu-24.04-riscv]
+    runs-on: ${{ inputs.runs-on }}
     steps:
       - run: sudo apt update && sudo apt install -y vim

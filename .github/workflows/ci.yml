@@ -1,0 +1,11 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  ubuntu-24-04: { uses: $/.github/workflows/_ci-trigger.yml, with: { runs-on: ubuntu-24.04 } }
+  ubuntu-24-04-arm: { uses: $/.github/workflows/_ci-trigger.yml, with: { runs-on: ubuntu-24.04-arm } }
+  ubuntu-24-04-riscv: { uses: $/.github/workflows/_ci-trigger.yml, with: { runs-on: ubuntu-24.04-riscv } }

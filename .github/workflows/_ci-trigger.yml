@@ -1,0 +1,18 @@
+name: CI trigger
+
+on:
+  workflow_call:
+    inputs:
+      runs-on:
+        type: string
+        required: true
+
+jobs:
+  hello: { uses: $/.github/workflows/hello.yml, with: { runs-on: "${{ inputs.runs-on }}" } }
+  container: { uses: $/.github/workflows/container.yml, with: { runs-on: "${{ inputs.runs-on }}" } }
+  apt: { uses: $/.github/workflows/apt.yml, with: { runs-on: "${{ inputs.runs-on }}" } }
+  ccache: { uses: $/.github/workflows/ccache.yml, with: { runs-on: "${{ inputs.runs-on }}" } }
+  debug: { uses: $/.github/workflows/debug.yml, with: { runs-on: "${{ inputs.runs-on }}" } }
+  setup-go: { uses: $/.github/workflows/setup-go.yml, with: { runs-on: "${{ inputs.runs-on }}" } }
+  setup-java: { uses: $/.github/workflows/setup-java.yml, with: { runs-on: "${{ inputs.runs-on }}" } }
+  setup-python: { uses: $/.github/workflows/setup-python.yml, with: { runs-on: "${{ inputs.runs-on }}" } }

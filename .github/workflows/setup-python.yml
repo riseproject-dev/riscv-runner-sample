@@ -1,16 +1,24 @@
-name: Hello RISC-V
+name: setup-python
 
 on:
   workflow_dispatch:
+    inputs:
+      runs-on:
+        type: choice
+        options: [ubuntu-24.04, ubuntu-24.04-arm, ubuntu-24.04-riscv]
+        default: ubuntu-24.04-riscv
   workflow_call:
+    inputs:
+      runs-on:
+        type: string
+        required: true
 
 jobs:
   setup-python:
-    runs-on: ${{ matrix.runs-on }}
+    runs-on: ${{ inputs.runs-on }}
     strategy:
       fail-fast: false
       matrix:
-        runs-on: [ubuntu-24.04-riscv, ubuntu-24.04]
         python-version:
           - "3"
           - "3.10"
@@ -24,25 +32,15 @@ jobs:
         freethreaded:
           - false
         include:
-          - runs-on: ubuntu-24.04-riscv
-            python-version: "3.14.2"
+          - python-version: "3.14.2"
             freethreaded: true
-          - runs-on: ubuntu-24.04-riscv
-            python-version: "3.14.2"
-            freethreaded: false
-          - runs-on: ubuntu-24.04
-            python-version: "3.14.2"
-            freethreaded: true
-          - runs-on: ubuntu-24.04
-            python-version: "3.14.2"
-            freethreaded: false
     steps:
       - name: Setup Python ${{ matrix.python-version }}
         uses: actions/setup-python@main
         with:
           python-version: ${{ matrix.python-version }}
           freethreaded: ${{ matrix.freethreaded || false }}
-          mirror: ${{ matrix.runs-on == 'ubuntu-24.04-riscv' && 'https://raw.githubusercontent.com/riseproject-dev/python-versions/main' || '' }}
+          mirror: ${{ inputs.runs-on == 'ubuntu-24.04-riscv' && 'https://raw.githubusercontent.com/riseproject-dev/python-versions/main' || '' }}
       - run: which python
       - run: python --version
       - run: which pip
